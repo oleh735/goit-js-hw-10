@@ -3,7 +3,7 @@ import { PREP_TIME } from './js/menu';
 const form = document.querySelector('.form');
 const orderLog = document.querySelector('.order-log');
 
-const makeOrder = ({ delay, shouldResolve }) => {
+const makeOrder = (delay, shouldResolve) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (shouldResolve) {
@@ -33,7 +33,7 @@ form.addEventListener('submit', event => {
   const row = addOrderRow(drinkName);
 
   const shouldResolve = drinkState === 'fulfilled' ? true : false;
-  makeOrder({ delay: drinkDelay, shouldResolve })
+  makeOrder(drinkDelay, shouldResolve)
     .then(delay => {
       row.classList.remove('row-pending');
       row.classList.add('row-ok');
